@@ -1,0 +1,61 @@
+{
+  "plugin": {
+    "slug": "text-humanizer",
+    "name": "Text Humanizer",
+    "command": "text-humanizer",
+    "version": "0.0.1",
+    "language": "it",
+    "description": "Use when asked to humanize, de-AI, make natural or polish the prose of an existing text or file in any language (an article, post, email, reply or documentation), to make it clearer or flow better, or to correct only its errors, without inventing facts; returns the complete final text with changes and open points and writes a file only on confirmation",
+    "replaces": [
+      "humanize"
+    ]
+  },
+  "stack": {
+    "detectors": [],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "id": "text-humanizer",
+      "repo_url": "https://github.com/acaprino/text-humanizer",
+      "commit": "c4d8276cd0c7dea91a60c9ba49431785d07aea1c",
+      "pin": "static",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Alfio (root LICENSE; portions of the pattern catalog derive from blader/humanizer, MIT, Copyright (c) 2025 Siqi Chen, whose license is skills/humanize/references/upstream-license.txt)",
+      "notice_paths": [
+        "skills/humanize/references/upstream-license.txt"
+      ],
+      "selected_paths": [
+        "skills/humanize/SKILL.md",
+        "skills/humanize/references/rules.md",
+        "skills/humanize/references/italiano.md",
+        "skills/humanize/references/pattern-catalog.md",
+        "skills/humanize/references/upstream-license.txt",
+        "agents/text-humanizer.md",
+        "README.md",
+        ".claude-plugin/plugin.json"
+      ],
+      "excluded_paths": [
+        "evals/**",
+        ".claude-plugin/marketplace.json",
+        ".gitignore"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            "evals/**"
+          ],
+          "reason": "The source's own evaluation cases and their mechanical report grader, named in README.md. The capability humanizes prose and does not execute the upstream eval harness at runtime."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Absorb acaprino/text-humanizer (2.0.0, commit c4d8276cd0c7dea91a60c9ba49431785d07aea1c) into its own standalone Muro project: carry the humanize skill, its read-only text-humanizer editor agent and the three references (rules.md, italiano.md, pattern-catalog.md) as one on-demand prose-humanization capability with zero always-on session policy and zero hooks, preserving every fidelity rule, register, level, language rule, connector-dash pass, structured report and three-option confirmation gate before writing back to a file, while shipping blader/humanizer's MIT license in notice_paths."
+      },
+      "intake_only_paths": [
+        "README.md",
+        ".claude-plugin/plugin.json"
+      ]
+    }
+  ]
+}

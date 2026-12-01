@@ -1,49 +1,106 @@
-# text-humanizer
+# Text Humanizer
 
 Rende naturale un testo in prosa, in qualsiasi lingua, senza inventare contenuti: niente fatti, numeri, nomi, date, citazioni o fonti che non siano già nel testo. Non serve a superare i rilevatori di testo generato: corregge i problemi di scrittura (vaghezza, enfasi, riempitivi, formule) che fanno sembrare un testo scritto da una macchina.
 
+Questo repository è un **plugin store [Muro](https://github.com/acaprino/muro)**. L'unica sorgente è il file **[`text-humanizer.mp`](text-humanizer.mp)**, che contiene il pacchetto Muro, gli input fissati al commit `c4d8276`, i record, lo storico e la build per ogni host supportato. La cartella `text-humanizer/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` e `releases/` sono generati dal file `.mp` a ogni rilascio.
+
 ## Installazione
 
-```
+### Claude Code
+
+```sh
 claude plugin marketplace add acaprino/text-humanizer
 claude plugin install text-humanizer@text-humanizer
 ```
 
-Per una sola sessione, da una copia locale e senza installare: `claude --plugin-dir <cartella del repo>`.
+*(Da copia locale: `claude plugin marketplace add <percorso-del-repo>` + `claude plugin install text-humanizer@text-humanizer`, oppure per una sola sessione `claude --plugin-dir <percorso-del-repo>/text-humanizer/adapters/claude-code`.)*
+
+### OpenAI Codex
+
+```sh
+codex plugin marketplace add acaprino/text-humanizer
+codex plugin add text-humanizer@text-humanizer
+```
+
+### Gemini CLI
+
+Usa `gemini-extension.json`, la skill `skills/text-humanizer/` e il comando `/text-humanizer:humanize`:
+
+```sh
+gemini extensions install https://github.com/acaprino/text-humanizer
+```
+
+*(Da copia locale: `gemini extensions link <percorso-del-repo>`. Per la sola skill senza comando slash: `gemini skills install https://github.com/acaprino/text-humanizer`.)*
+
+### Antigravity (`agy`)
+
+```sh
+agy plugin install <percorso-del-repo>/text-humanizer/adapters/antigravity
+```
+
+### Muro Desktop e altri harness
+
+- **Muro Desktop:** **Sync → Add plugin** → `https://github.com/acaprino/text-humanizer` (oppure seleziona `text-humanizer.mp` in locale).
+- **OpenCode, Pi, Hermes, VS Code Copilot:** segui `text-humanizer/adapters/<harness>/INSTALL.md` oppure estrai l'adattatore da CLI:
+
+```sh
+muro project extract text-humanizer.mp --harness <harness> --out <cartella>
+```
+
+Se sullo stesso host avevi installato la vecchia skill standalone `humanize`, disattivala per evitare conflitti di routing.
 
 ## Uso
 
-```
-/text-humanizer:humanize <testo o percorso di un file>
-```
+Chiedi direttamente in linguaggio naturale (o invoca `/text-humanizer` sugli host con comandi slash) passando un testo o il percorso di un file.
 
-Si possono indicare il registro (`docs`, `business`, `personal`), il livello di intervento (`proofread` solo errori, `light` ritocchi dentro la frase, `full` riscrittura; il comando da solo vale `full`) e la richiesta di un voto di qualità. Senza registro, viene dedotto dal testo; nel dubbio vale `docs`, il più prudente.
+Si possono indicare:
+- **Registro:** `docs`, `business`, `personal` (senza indicazione viene dedotto dal testo; nel dubbio vale `docs`, il più prudente).
+- **Livello di intervento:** `proofread` (solo ortografia, accenti, concordanze e punteggiatura errata), `light` (ritocchi dentro ciascuna frase mantenendo ordine e struttura), `full` (riscrittura completa; invocare l'umanizzatore senza altro verbo vale `full`).
+- **Voto di qualità:** su richiesta esplicita aggiunge la tabella di autovalutazione su cinque dimensioni (`/50`), subordinata al controllo di fedeltà.
 
-Il risultato è un report: testo finale completo, modifiche raggruppate per pattern, punti aperti (affermazioni tagliate o lasciate generiche perché il testo non dava il fatto). Con un file in ingresso, il plugin chiede se sovrascriverlo, scrivere `<nome>.humanized.<ext>` o solo mostrare il risultato; senza risposta non scrive nulla.
+Il risultato è un report nella lingua del testo: **Testo finale** completo (in un blocco di codice più lungo di qualunque blocco interno), **Modifiche** raggruppate per pattern e **Punti aperti** (affermazioni tagliate o lasciate generiche perché il testo non forniva il fatto, segnaposto non compilati, incoerenze). Con un file in ingresso, chiede sempre conferma esplicita fra sovrascrivere il file originale, scrivere `<nome>.humanized.<ext>` o mostrare solo il risultato; senza scelta esplicita non scrive nulla.
 
-## Componenti
+## Cosa contiene (`0.0.1`)
 
-| Componente | Ruolo |
+| Percorso / Componente | Ruolo |
 |---|---|
-| `skills/humanize/SKILL.md` | Il comando `/text-humanizer:humanize`: ingressi, brief all'agente, report, scrittura su file con conferma. |
-| `skills/humanize/references/rules.md` | Le regole che legge l'agente: fedeltà, registri, lingue, 25 pattern, formato del report, voto. |
-| `skills/humanize/references/italiano.md` | Profilo italiano: lessico, sintassi, tipografia, forma di cortesia, esempi. Si legge per ogni testo italiano. |
-| `skills/humanize/references/pattern-catalog.md` | Esempi prima/dopo dei 25 pattern e un report completo. |
-| `agents/text-humanizer.md` | L'editor che riscrive il testo in un contesto isolato. |
+| `text-humanizer.mp` | Progetto Muro sorgente (pacchetto, input al pin `c4d8276`, record, storico, build multi-host). |
+| `text-humanizer/GUIDE.html` | Guida interattiva offline del catalogo e degli esempi di attivazione. |
+| `text-humanizer/capabilities/text-humanize.md` | Capability `text-humanize` (`writing.humanize-prose`) con zero testo sempre attivo in sessione. |
+| `text-humanizer/scripts/text-humanizer/` | Originali impacchettati: `skills/humanize/SKILL.source.md`, `agents/text-humanizer.md`, `rules.md` (25 pattern), `italiano.md` (profilo italiano) e `pattern-catalog.md`. |
+| `text-humanizer/adapters/` | Adattatori nativi per `claude-code`, `codex`, `antigravity`, `opencode`, `pi`, `hermes` e `vscode-copilot`. |
+| `gemini-extension.json`, `skills/text-humanizer/`, `commands/` | Estensione, skill e comando `/text-humanizer:humanize` pronti per Gemini CLI (riferimenti sincronizzati da `text-humanizer.mp`). |
 
-## Prove
+## Modifica e rilascio
 
-`evals/` contiene tre casi italiani (email al cliente, risposta in un ticket, runbook con contenuti protetti), eseguibili con:
+Non modificare a mano `text-humanizer/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` o `releases/`: il rilascio successivo li rigenera da `text-humanizer.mp`.
 
+Per aggiornare il progetto, aprilo in Muro, modificalo e rilascialo:
+
+```sh
+muro project release text-humanizer.mp
 ```
-claude plugin eval . --no-publish
+
+Il push di `text-humanizer.mp` su `main` avvia [`.github/workflows/release.yml`](.github/workflows/release.yml), che richiama `project-store.yml` di Muro: valida il pacchetto, verifica le fonti al commit fissato, esegue `tests/` sul progetto scompattato, rigenera lo store e pubblica la GitHub Release `text-humanizer-v<version>` con `.mp`, `.zip` e relativi `.sha256`.
+
+## Test
+
+Esegui i test locali del repository (libreria standard Python 3):
+
+```sh
+python -m unittest discover -s tests -v
 ```
 
-`evals/grade_outputs.py` controlla in modo meccanico che il report abbia le sue sezioni e che i valori letterali (orari, codici, citazioni, blocchi protetti) restino identici. Fedeltà semantica e naturalezza richiedono una lettura.
+Con il progetto scompattato e un checkout di Muro (come in GitHub Actions `project-store.yml`):
+
+```sh
+PYTHONPATH=$MURO python -m muro project unpack text-humanizer.mp --out <cartella>
+MURO_ROOT=$MURO MURO_PROJECT=<cartella> python -m pytest -q tests
+```
 
 ## Licenza
 
-MIT, vedi `LICENSE`.
+MIT, vedi [`LICENSE`](LICENSE). Gli avvisi e le licenze delle fonti assorbite sono in [`text-humanizer/NOTICE.md`](text-humanizer/NOTICE.md) e [`text-humanizer/LICENSES/`](text-humanizer/LICENSES/).
 
 ## Origine e fonti
 
@@ -51,7 +108,7 @@ Estratto dal plugin `text-humanizer` 1.0.0 di daodan, dove era composto da skill
 
 ### Repository
 
-- [blader/humanizer](https://github.com/blader/humanizer) di Siqi Chen (MIT, Copyright (c) 2025 Siqi Chen; licenza in `skills/humanize/references/upstream-license.txt`). È l'origine del catalogo dei pattern, riconciliato con la v3.1.0, commit `8c307f367c91bd974002f10f2be2965d642c13df`, il 2026-10-23. La numerazione locale (25 pattern) differisce dai 26 dell'originale; le regole di fedeltà, di tipografia e di scrittura su file sono locali.
+- [blader/humanizer](https://github.com/blader/humanizer) di Siqi Chen (MIT, Copyright (c) 2025 Siqi Chen; licenza inclusa negli input del pacchetto come `upstream-license.txt`). È l'origine del catalogo dei pattern, riconciliato con la v3.1.0, commit `8c307f367c91bd974002f10f2be2965d642c13df`, il 2026-10-23. La numerazione locale (25 pattern) differisce dai 26 dell'originale; le regole di fedeltà, di tipografia e di scrittura su file sono locali.
 - [hypnosdesign/claude-skill-scrittura-italiana](https://github.com/hypnosdesign/claude-skill-scrittura-italiana) (CC-BY-SA-4.0). Ne vengono alcune idee, riscritte senza riprenderne il testo: i livelli di intervento, la verifica di fedeltà su cinque voci, la concretezza finta, alcune famiglie di tic italiani, l'eccezione per il testo informale e l'autonomia del testo pubblicabile.
 
 ### Riferimenti

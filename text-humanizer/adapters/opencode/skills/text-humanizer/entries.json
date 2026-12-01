@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "name": "text-humanizer-humanize",
+      "description": "Use when asked to humanize, de-AI, make natural or polish the prose of an existing text or file in any language (an article, post, email, reply or documentation), to make it clearer or flow better, or to correct only its errors, without inventing facts; returns the complete final text with changes and open points and writes a file only on your choice. Not for translating, refactoring source code or writing a document from scratch.",
+      "capabilities": [
+        "text-humanize"
+      ],
+      "absorbs": [
+        "humanize"
+      ]
+    }
+  ]
+}

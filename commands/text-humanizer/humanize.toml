@@ -1,0 +1,13 @@
+description = "Rende naturale un testo in prosa o un file senza inventare contenuti (registri docs/business/personal, livelli proofread/light/full, opzione score)"
+prompt = """
+Attiva la skill `text-humanizer` (leggi `skills/text-humanizer/SKILL.md` e `skills/text-humanizer/references/rules.md` nella cartella dell'estensione; per testi in italiano leggi obbligatoriamente anche `references/italiano.md`, e `references/pattern-catalog.md` per i casi dubbi).
+
+Richiesta e input dell'utente: {{args}}
+
+Applica rigorosamente tutte le ground rules:
+- Non inventare alcun fatto, numero, nome, data, citazione o fonte assente nell'input.
+- Preserva intatti blocchi di codice, comandi, percorsi, URL, front matter, struttura delle tabelle, segnaposto, numeri/unità, nomi propri, testi legali e citazioni dirette.
+- Rispetta registro (`docs` | `business` | `personal`, default `docs` nel dubbio), livello (`proofread` | `light` | `full`; solo il comando senza altro verbo vale `full`), profilo italiano se il testo è in italiano e regola sui trattini connettori (escluso `proofread`).
+- Restituisci il report completo nella lingua del testo: **Testo finale** (o **Final text**) completo dentro un code fence più lungo di qualunque fence interno, **Modifiche** (**Changes**) per pattern, **Punti aperti** (**Open points**), e il punteggio `/50` solo se richiesto.
+- Se l'input è un file, non scrivere né modificare nulla prima della conferma esplicita dell'utente tra: (1) sovrascrivere il file originale, (2) scrivere `<nome>.humanized.<ext>`, (3) mostrare solo il risultato.
+"""
