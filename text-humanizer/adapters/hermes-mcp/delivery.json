@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {
+      "source": "text-humanizer",
+      "content": "skills/humanize/SKILL.md, agents/text-humanizer.md, skills/humanize/references/rules.md, italiano.md, pattern-catalog.md and upstream-license.txt",
+      "form": "capability",
+      "targets": [
+        "text-humanize"
+      ],
+      "reason": "The 25 writing patterns, register rules, native Italian profile and connector-dash pass edit prose that the user supplies on demand; making them always-on session text would pay token cost in unrelated coding or research sessions and rewrite normal assistant replies. The skill, its read-only editor agent and the three reference files form one cohesive procedure, packaged together with blader/humanizer's MIT license in notice_paths."
+    },
+    {
+      "source": "text-humanizer",
+      "content": "the /text-humanizer:humanize slash command with its argument-hint, the TRIGGER WHEN and DO NOT TRIGGER WHEN lines of the skill and agent, README.md and .claude-plugin/plugin.json",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The slash command and trigger lines are host-specific upstream activation competing with Muro's meaning-based coordinator; register, level and score signals are read directly from the user's request. README.md and .claude-plugin/plugin.json are read at intake as provenance and identity evidence only (intake_only_paths), while .claude-plugin/marketplace.json and evals/** remain unselected."
+    }
+  ]
+}

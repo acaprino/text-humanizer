@@ -3,7 +3,7 @@
     "slug": "text-humanizer",
     "name": "Text Humanizer",
     "command": "text-humanizer",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "language": "it",
     "description": "Use when asked to humanize, de-AI, make natural or polish the prose of an existing text or file in any language (an article, post, email, reply or documentation), to make it clearer or flow better, or to correct only its errors, without inventing facts; returns the complete final text with changes and open points and writes a file only on confirmation",
     "replaces": [

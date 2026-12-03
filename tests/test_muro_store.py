@@ -81,9 +81,9 @@ class MuroProjectStoreTests(unittest.TestCase):
                 "tag_prefix": "text-humanizer-v",
             },
         )
-        self.assertEqual(meta["version"], "0.0.1")
+        self.assertEqual(meta["version"], "0.0.2")
         self.assertEqual(sources["plugin"]["slug"], SLUG)
-        self.assertEqual(sources["plugin"]["version"], "0.0.1")
+        self.assertEqual(sources["plugin"]["version"], "0.0.2")
         self.assertEqual(sources["sources"][0]["pin"], "static")
         self.assertEqual(
             sources["sources"][0]["commit"],

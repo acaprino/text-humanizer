@@ -60,7 +60,7 @@ Si possono indicare:
 
 Il risultato è un report nella lingua del testo: **Testo finale** completo (in un blocco di codice più lungo di qualunque blocco interno), **Modifiche** raggruppate per pattern e **Punti aperti** (affermazioni tagliate o lasciate generiche perché il testo non forniva il fatto, segnaposto non compilati, incoerenze). Con un file in ingresso, chiede sempre conferma esplicita fra sovrascrivere il file originale, scrivere `<nome>.humanized.<ext>` o mostrare solo il risultato; senza scelta esplicita non scrive nulla.
 
-## Cosa contiene (`0.0.1`)
+## Cosa contiene (`0.0.2`)
 
 | Percorso / Componente | Ruolo |
 |---|---|
