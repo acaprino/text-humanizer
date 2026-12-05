@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "text-humanizer-coordinator": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "<path of this folder>/skills/text-humanizer/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

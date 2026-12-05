@@ -1,0 +1,8 @@
+# Anchored on purpose: text-humanizer/ is the plugin and every one of its files is published, whatever its name.
+/.pytest_cache/
+/tests/__pycache__/
+/.jcode/
+/effectiveness-metrics.json*
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,58 @@
+{
+  "examples": [
+    {
+      "title": "Umanizzare un'email al cliente in italiano",
+      "task": "Rendi naturale questa email al cliente in registro business senza aggiungere promesse o dettagli non presenti:\n\nBuongiorno, in riferimento alla Sua segnalazione delle 11:40, desideriamo informarLa che abbiamo provveduto a riavviare il nodo; la propagazione può richiedere fino a 30 minuti. Cordiali saluti.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "text-humanize",
+          "intent": "writing.humanize-prose",
+          "reason": "The user supplies an Italian client email and asks for natural prose in the business register while preserving timestamps and limits."
+        }
+      ],
+      "reason": "Run text-humanize at full level in the business register with italiano.md and return the localized report.",
+      "questions": []
+    },
+    {
+      "title": "Ritocco leggero di un runbook con blocchi protetti e voto",
+      "task": "Make docs/restore-runbook.md flow better without changing its commands, tables or YAML front matter, and include the quality score.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "text-humanize",
+          "intent": "writing.humanize-prose",
+          "reason": "The user wants sentence-level prose cleanup (light level) on an existing Markdown documentation file, with a quality score and confirmation before writing back."
+        }
+      ],
+      "reason": "Run text-humanize on docs/restore-runbook.md (docs register, light level, score yes), then offer the three write-back choices.",
+      "questions": []
+    },
+    {
+      "title": "Solo correzione errori (proofread)",
+      "task": "Correggi solo refusi, accenti e punteggiatura sbagliata in questa nota interna senza riscrivere le frasi: E' necessario verificare perche il job notturno si sia fermato.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "text-humanize",
+          "intent": "writing.humanize-prose",
+          "reason": "Correcting only spelling, accents and punctuation errors on existing prose maps to text-humanize at the proofread level."
+        }
+      ],
+      "reason": "Run text-humanize at proofread level (skipping pattern rewrites and the connector-dash pass).",
+      "questions": []
+    },
+    {
+      "title": "Richiesta fuori perimetro (refactoring codice)",
+      "task": "Rifattorizza src/parser.py per eliminare le variabili globali e aggiungere i type hint.",
+      "stack_tokens": [],
+      "status": "no_match",
+      "selections": [],
+      "reason": "Refactoring Python source code is excluded; Text Humanizer edits natural-language prose only.",
+      "questions": []
+    }
+  ]
+}

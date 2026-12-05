@@ -1,0 +1,6 @@
+{
+  "name": "text-humanizer",
+  "version": "0.0.1",
+  "description": "Text Humanizer \u2014 unified multi-host coordinator plugin",
+  "skills": "./skills/"
+}
