@@ -11,7 +11,7 @@
       "name": "text-humanizer",
       "source": "./text-humanizer/adapters/claude-code",
       "description": "Text Humanizer \u2014 unified multi-host coordinator plugin",
-      "version": "0.0.1"
+      "version": "0.0.4"
     }
   ]
 }

@@ -1,4 +1,4 @@
-Text Humanizer v0.0.1 — Aggregated NOTICE
+Text Humanizer v0.0.4 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into Text Humanizer:
 

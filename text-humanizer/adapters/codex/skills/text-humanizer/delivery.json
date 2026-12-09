@@ -15,6 +15,22 @@
       "form": "dropped",
       "targets": [],
       "reason": "The slash command and trigger lines are host-specific upstream activation competing with Muro's meaning-based coordinator; register, level and score signals are read directly from the user's request. README.md and .claude-plugin/plugin.json are read at intake as provenance and identity evidence only (intake_only_paths), while .claude-plugin/marketplace.json and evals/** remain unselected."
+    },
+    {
+      "source": "custom-instructions/reader-editing.md",
+      "content": "Native audience-vocabulary and full-rewrite information-order refinements to the existing editor.",
+      "form": "capability",
+      "targets": [
+        "text-humanize"
+      ],
+      "reason": "The owner asked to improve their original skill selectively, not absorb another skill. Both refinements stay under the existing fidelity, protection, register and level rules. The packaged native reference reaches delegated and inline editing; no new entry, intent, upstream source, hook or session policy is introduced."
     }
-  ]
+  ],
+  "custom_instructions": {
+    "digest": "5883706ae5821fcdc9b52b093716788587e069282e4e425862214be32fb2f363",
+    "files": {
+      "custom-instructions/reader-editing.md": "5225f55a80743af8d1ff3544bfd625b608a35e8dcacce66be4e488298b50f928"
+    },
+    "intake_only_paths": []
+  }
 }
