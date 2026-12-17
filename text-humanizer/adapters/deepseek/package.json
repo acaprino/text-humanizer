@@ -1,0 +1,26 @@
+{
+  "name": "text-humanizer",
+  "version": "0.0.5",
+  "type": "module",
+  "main": "./deepseek.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "muro": {
+    "command": "text-humanizer",
+    "servers": [
+      {
+        "name": "text-humanizer-coordinator",
+        "command": "python",
+        "args": [
+          "<package_root>/muro.py",
+          "coordinator-server"
+        ],
+        "env": {}
+      }
+    ],
+    "commands": []
+  }
+}

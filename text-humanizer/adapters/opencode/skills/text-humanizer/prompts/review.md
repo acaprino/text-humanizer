@@ -58,15 +58,22 @@ keyword checker, scoring script or fixed checklist to perform it for you.
 - **Anti-black-hole and trigger alignment.** No discovery entry in `entries.json`
   and no umbrella `plugin.description` uses vague catch-all phrasing ("general
   helper", "anything related to …") that creates a black-hole skill absorbing
-  unrelated requests; descriptions anchor to concrete user goals and deliverables
-  rather than internal procedure jargon (Task–Skill Misalignment), the total
+  unrelated requests; capability `intents`, `entries.json` descriptions and
+  `plugin.description` anchor to concrete user goals, deliverables and — for
+  diagnostic, repair, polish or experiential capabilities — user-perceived
+  symptoms reported without technical deliverable verbs rather than internal
+  procedure jargon (Task–Skill Misalignment, including when **Umbrella Folding**
+  exposes only `plugin.description` at Jump 1 and `intents` at Jump 2), the total
   number of discovery entries stays parsimonious rather than inflating a host's
   skill surface unnecessarily (flag a single package approaching or exceeding ~15
   exposed skills), any opt-in `plugin.turn_reminder: true` carries a clear
-  rationale, and when `trigger-eval-cases.json` exists it tests both in-scope
-  skill invocation and topical-overlap out-of-scope abstention. An overly
-  abstract catch-all description, an unnecessary entry sprawl or an
-  abstention-free trigger suite is a finding.
+  rationale, and when `trigger-eval-cases.json` exists it tests in-scope skill
+  invocation (both imperative deliverables and conversational complaints) and
+  topical-overlap out-of-scope abstention. An overly abstract catch-all
+  description, a deliverable-only `intents` / `entries.json` / `plugin.description`
+  or trigger suite that omits user-perceived symptoms on experiential/diagnostic
+  capabilities, an unnecessary entry sprawl or an abstention-free trigger suite is
+  a finding.
 - **Body-to-metadata fidelity and output shapes.** Every distinct user-visible
   operation, input kind or artifact handled in a capability's body,
   `check_conditions` or referenced original appears in its `intents` and parent
@@ -85,6 +92,12 @@ keyword checker, scoring script or fixed checklist to perform it for you.
   that proves nothing or has `not-applicable` refused. A conditional check with no declared case is a
   finding; so is a condition on a check whose subject every such task produces,
   and so are two checks on one premise of which only one declares it.
+- **Equivalence under use.** Independently derive cases from pinned sources.
+  Challenge each added condition with a near miss. Check first turn, follow-up,
+  opt-out and exceptions, adjacent intents, handoff, activation and abstention.
+  Review the test designer's matrix and any surviving mutations. Name the first
+  divergent turn. Separate offline coverage from blind and live observations.
+  A matching hash proves text stability only. Missing trials are gaps.
 - **Session text against capabilities.** A section of the always-on text that
   governs a kind of work a capability also does inside it (an interface built in
   code, an explanation given in a reply) has its marked boundary line naming the
@@ -96,6 +109,22 @@ keyword checker, scoring script or fixed checklist to perform it for you.
   survives anywhere is a finding.
 - **Gaps.** Where the evidence is insufficient to judge, report the missing
   intake instead of guessing.
+
+## Counterexamples and evidence
+
+For each changed boundary, first predict the result from the source and user
+request, then challenge the recorded choice. Try its closest alternative, a
+negation or a follow-up with changed input. Check the actual result a user
+can observe. Name the smallest example that breaks the decision or state
+what would disprove it. Check commands as well as natural requests.
+
+Trace each capability and intent pair to an explicit case. Check alternatives,
+both outcomes of conditional prerequisites, repeated steps and prior outputs
+that should be retired or retained. If a store lab report is supplied, use
+`uncovered_intents` and `graph_only` to identify gaps. A missing report leaves
+execution unverified. Separate evidence from source reading, replay, blind
+model decisions and live use. Byte counts describe text size. Only a tokenizer
+or provider usage can support token counts. Cite evidence briefly per finding.
 
 ## What a review never does
 

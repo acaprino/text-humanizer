@@ -13,6 +13,13 @@ itself whatever it needs: session text, hooks, MCP servers, tools, skills. That 
 mean it should. Each thing that activates by itself is paid for in every session
 by a user who may be doing something unrelated, so each one needs its own reason.
 
+Check the handoff from the user's side. Compare an explicit command with a
+natural request for the same result and a mention that asks for no action.
+Keep the command's task, target capabilities and argument handling aligned
+with the entry. A mention grants no permission to run it. Put selection cues
+where the host chooses, detailed instructions at the active step, and test
+data in the evaluation suite. Never inject reports into session policy.
+
 ## The content stays the source's
 
 You choose the form and the place of each part. Two layers (owner,
@@ -142,6 +149,15 @@ Remove stale decisions and metadata if the owner removes the entire collection.
 
 ### Session text
 
+Compare effective scope before and after each added line. A method that applies
+while reading, advising or reviewing must survive a turn with no edits. A reply
+rule that applies on every turn must survive abstention, topic changes and
+specialist work. Preserve actual opt-outs, exceptions, precedence and lifetime.
+Separate the method, the specialist task, authority to act and artifact format.
+For each change give the original path, the collision and a paired multi-turn
+probe in the context suite. Keep default instructions in the session channel
+even if a related capability exists.
+
 Carry each contributing source's always-on text in its own words ("The content
 stays the source's"); do not condense or paraphrase it into guidance of your
 own. Add only the lines coexistence needs (the scope of a single-domain source,
@@ -174,9 +190,11 @@ reply) is not a rule for how much of a capability's work the result gets.
 Without that line the session text does the capability's work its own way, and
 the capability is never used. When the package may be installed alongside sibling
 packages on the same host, phrase broad-work boundaries cleanly (for example
-deferring to any active specialist skill for that domain) so permanent session
-text does not hijack another installed package's work either. Record each such
-line with the collision it resolves, as for any coexistence line.
+deferring to or co-invoking any active specialist skill for that domain when a
+reported failure or change also involves it) so permanent session text does not
+hijack another
+installed package's work either. Record each such line with the collision it
+resolves, as for any coexistence line.
 
 A source can contribute only permanent guidance. If the resulting package has
 valid always-on delivery and no procedures, write no capability and no discovery

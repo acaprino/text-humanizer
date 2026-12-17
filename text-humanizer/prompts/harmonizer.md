@@ -75,9 +75,12 @@ Every relation you find gets a decision, in a form the catalog already has:
 For every capability and intent in the catalog, identify its closest confusable
 neighbor (within the same capability or across capabilities, when a confusable
 neighbor exists in the catalog) and ensure its description and `excludes` state
-three things plainly: what the body supports, how its user-visible outcome or
-input differs from that closest confusable neighbor, and what related work it
-excludes.
+three things plainly: what the body supports (including user-perceived symptoms
+and experiential frustrations without technical deliverable verbs whenever the
+capability diagnoses, repairs, polishes or improves experiential quality, so
+folded Jump-2 `plan --compact --brief` routing still matches symptom-first user
+complaints), how its user-visible outcome or input differs from that closest
+confusable neighbor, and what related work it excludes.
 
 A link adds a handoff. It never changes a rule, number, condition or limit of
 either source, never makes a second producer of an output and never runs two
@@ -136,17 +139,24 @@ skill `name` (kebab-case, starting with `<plugin command>-`) and one-line
 `description` of at most 1024 characters. Use one uniform description pattern
 across every entry in `entries.json`: start with "Use when", name the concrete
 user goals, outcomes and deliverables in the words a user would use (bridging
-Task–Skill Misalignment rather than naming internal procedures), state how the
-area differs from its closest neighbor entry when overlap is plausible, and end
-with "Not for …" naming the excluded neighbor outcomes (mixing description
-styles across entries degrades host discovery). Never write vague catch-all
+Task–Skill Misalignment rather than naming internal procedures) — and, for
+capabilities that diagnose, repair, polish or improve experiential quality, also
+name the **user-perceived symptoms** and frustrations users report when that
+quality is missing without technical deliverable verbs — state how the area
+differs from its closest neighbor entry when overlap
+is plausible, and end with "Not for …" naming the excluded neighbor outcomes
+(mixing description styles across entries degrades host discovery). Never write
+vague catch-all
 phrasing ("general helper", "anything related to …") in any discovery entry or
 in `plugin.description`: overly abstract descriptions act as black-hole skills
 that capture vague or unrelated requests and raise hijack rates. Keep every
 entry narrow and concrete, and when `entries.json` exists scope
-`plugin.description` to multi-area coordination (the build appends the short
-coordinator/routing suffix automatically, so do not repeat "for one area invoke
-that `<command>-*` skill" inside `plugin.description`). Keep the total number of
+`plugin.description` to multi-area coordination while still naming concrete domain
+areas and user-perceived symptom triggers because **Umbrella Folding**
+uses `plugin.description` as the sole Jump-1 discovery surface on harnesses with
+more than 15 total skills (the build appends the short coordinator/routing suffix
+automatically, so do not repeat "for one area invoke that `<command>-*` skill"
+inside `plugin.description`). Keep the total number of
 discovery entries parsimonious — a host degrades once total exposed skills across
 installed packages grow past ~15, so group cohesive user workflows cleanly rather
 than proliferating narrow single-skill entries, and leave headroom below 1024
@@ -336,9 +346,24 @@ skills and plugins are normally installed, taken from the sources' own manifests
 and skill names. The install notes tell the user to switch them off, because an
 installed original competes with the coordinator for the same requests.
 
-Maintain `eval-cases.json`: representative requests in the users' own language
-with the expected `status` and ordered capabilities. For operations sharing a
-capability, declare the expected intent in `expect.selections`. Include close
+Use the appended test designer protocol on every pass. Begin with the original
+scope matrix before reading prior gold. Keep session defaults independent of
+skill invocation and specialist selection. Give each source a counterexample
+for any proposed narrowing or broadening. If the original and candidate
+differ, document the precise coexistence collision or repair the candidate.
+Trace a realistic first turn through discovery, routing and response, then
+a follow-up without the original keywords. Report unobserved behavior as a gap.
+
+Maintain `eval-cases.json` with representative requests in the users' own
+language. After each intake, merge, split or re-pin, trace every supported
+capability and intent pair to a case. Keep earlier cases unless the source
+or the requested result changed, and record why. For each selected route
+give the ordered `capabilities` and matching `expect.selections` with explicit
+`capability`, `intent`, repeated `step_id` and `needs` judgments where applicable.
+In eval cases each judgment has only `requires` and `applies`. Give each valid
+alternative its own complete expectation. If an old expectation leaves a
+choice genuinely open, preserve it and report the gap. Never choose the first
+intent just to make a replay run. Include close
 contrastive near-miss pairs for confusable neighbor capabilities and intents
 where one change in the request changes the operation, an applicable
 and an inapplicable conditional prerequisite, repeated steps when supported,
@@ -347,13 +372,22 @@ with capability or intent names. They are scored against a real model's decision
 when a case fails, decide whether the catalog wording or the expectation is wrong
 and record which.
 
-Optionally maintain `trigger-eval-cases.json` beside `eval-cases.json` to test
+For each changed handoff, check the producer and consumer in both directions.
+Describe what the consumer can reuse, what invalidates it and what to do if it
+is missing. Walk a follow-up that changes the input. Check that the focused
+catalog still exposes both ends and the decisive exclusion. Keep examples and
+verification details out of the always-on text.
+
+For a package with skills maintain `trigger-eval-cases.json` beside `eval-cases.json` to test
 outer-turn skill activation (Jump 1, before `plan` is called): include in-scope
-user requests expecting `action: "invoke"` with the right discovery skill(s) and
-topical-overlap out-of-scope near-misses (trivial edits, pure questions) expecting
-`action: "abstain"` with `skills: []`, scored across multiple independent fresh
-sessions (never all runs in one response) so zero-load, wrong-skill/umbrella-hijack
-and over-triggering are measured separately.
+user requests expecting `action: "invoke"` with the right discovery skill(s) —
+covering both imperative deliverable requests and first-person conversational
+complaints / user-perceived symptoms expressed without technical deliverable
+verbs — and topical-overlap out-of-scope near-misses (trivial edits, pure
+questions) expecting `action: "abstain"` with `skills: []`, scored across
+multiple independent fresh sessions (never all runs in one response) so
+zero-load, wrong-skill/umbrella-hijack and over-triggering are measured
+separately.
 
 ## Preserve source coverage
 
@@ -461,7 +495,7 @@ satisfy the usual catalog shape. Review the policy against the same source
 coverage and authority rules as a mixed package.
 
 Return changed capability files, reviewed `guide-examples.json`, `entries.json`,
-`eval-cases.json`, optional `trigger-eval-cases.json` and `delivery.json`, and one `ROUTER.md` whose text stays within 80 lines (the catalog table's rows are not counted). Write them in the package
+the applicable intent, trigger and context suites and `delivery.json`, and one `ROUTER.md` whose text stays within 80 lines (the catalog table's rows are not counted). Write them in the package
 directory, beside `sources.json`: capabilities under `capabilities/`. Each capability must have exactly one row with
 these six columns in this order:
 
@@ -492,3 +526,13 @@ separately from mechanical validation; neither alone proves general reliability.
 Optional audit tables must be inside
 HTML comments so they are not parsed as router rows. Do not claim intake, AI
 selection, runtime checks or host integration were verified unless evidence exists.
+
+## Scope of saved results
+
+Declare the output keys each consumer needs in `reads`. Only these saved
+values, and the capability's own earlier outputs (never listed in `reads`),
+follow it across requests. Within a map, declare
+`restricted_handoff: true` on a producer whose results should reach only
+explicit readers. Trace each such handoff to both a legitimate reader and
+a nearby operation that must receive none of those results. Keep evidence
+types and limitations visible if a reader produces a derived output.

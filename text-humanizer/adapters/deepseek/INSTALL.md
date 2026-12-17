@@ -1,0 +1,11 @@
+# Text Humanizer on deepseek
+
+Install this complete adapter directory as the host's native plugin/package, including its manifest and entrypoint. `skills/text-humanizer` holds the standalone runtime, catalog, license notices and offline `GUIDE.html`. Install the discovery entries `skills/text-humanizer-humanize` beside it, in the same skills folder: each holds only a SKILL.md that runs the runtime of `skills/text-humanizer`. Open `skills/text-humanizer/GUIDE.html` for this release's illustrated decision graph and commands. The universal fallback is `python muro.py` inside that folder. See README.md in the source project for current verification limits.
+
+This package absorbs these skills or plugins: `humanize`. If any is installed on this host, switch it off: hosts pick a skill by its description, and an installed original competes with this coordinator for the same requests.
+
+`policy.md`, the Muro system section, registers automatically through the profile bundle's system prompt section. Install or load the complete adapter as a native plugin/package; copying only its skills does not load the policy. The factory never edits host configuration or changes permissions.
+
+## Install
+
+Run `dsh plugin --profile tui add "file:<path of this folder>"` with pnpm on PATH. Select the same profile when starting dsh.

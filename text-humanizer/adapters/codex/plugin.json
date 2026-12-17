@@ -1,6 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "text-humanizer",
-  "version": "0.0.4",
-  "description": "Text Humanizer \u2014 unified multi-host coordinator plugin"
+  "version": "0.0.5",
+  "description": "Text Humanizer \u2014 unified multi-host coordinator plugin",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  }
 }

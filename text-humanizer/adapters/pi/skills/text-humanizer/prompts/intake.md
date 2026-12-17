@@ -7,6 +7,14 @@ lists, regex/substring matching, a fixed taxonomy, classification by repository 
 or a script that generates meaning, roles or relationships. The host LLM performs
 the intake; successful file preparation is not completed intake.
 
+For each new or changed operation, trace one real request from the source
+section or command to the intended result. Identify the smallest change in
+the request or project that would change the owner, require a prior output,
+or rule the operation out. Give the Harmonizer that example and its boundary
+in the existing intake record. Include the observable result and what would
+disprove it. Report missing evidence instead of treating a tool's success
+message as proof. Keep the detailed procedure in its packaged source.
+
 ## Scope comes from the sources
 
 Owner Markdown under the package's `custom-instructions/` is additional intake
@@ -124,6 +132,15 @@ select and declare it and have the intake prepared again. Do not declare media w
 or a file under a license the gate refuses: name it and what the method loses
 without it as an unresolved gap for the owner.
 
+## Baseline for the test designer
+
+Record activation and negative examples before proposing delivery. For every
+source list original install prerequisites, implicit and explicit triggers,
+session lifetime, reset conditions, exceptions and observable effects. Cite
+original paths and passages. Include the first turn, a follow-up, a near miss
+and a case with no skill selected. Give the designer one falsifying example
+per added boundary. Mark unobserved installation behavior as a gap.
+
 ## Form of delivery
 
 Not every part of a source becomes a capability. Before extracting, decide with
@@ -217,9 +234,13 @@ none.
 and `excludes`. Keep each `description` to 1–2 concise sentences that explain
 meaning rather than list trigger words or verbose filler, while surfacing every
 distinct user-visible operation, input kind or artifact handled in the body and
-its `check_conditions` (progressive disclosure sees metadata first, so an
-operation hidden only inside the body will not be routed); `excludes` is an
-array of nonempty strings (empty is allowed when justified).
+its `check_conditions` — and, for capabilities that diagnose, repair, polish or
+improve experiential quality, also the **user-perceived symptoms** and complaints
+users report without technical deliverable verbs, so Jump-1/Jump-2 routing
+activates on natural symptom-first prompts (progressive
+disclosure sees metadata first, so an operation or symptom hidden only inside
+the body will not be routed); `excludes` is an array of nonempty strings (empty
+is allowed when justified).
 `when` is `—` or comma-separated factual `stack:<token>` constraints, all required.
 Do not put intent tokens, keyword tests or `task_requires_plan` into `when`.
 `conflicts` lists incompatible capability IDs, including across different roles.
@@ -320,9 +341,11 @@ this document.
 string, stating the minimal JSON shape or fields for each declared output key so
 downstream steps and smaller host models know its exact structure, and, for a
 mapped step, to submit them through the coordinator's `step`
-or `record` command with the step's `map_id` and `capability`. A capability may
-read earlier outputs from the returned `recorded_outputs` (or `<state_dir>/map.md`),
-but must state that the host does not edit `<state_dir>/map.md` or
+or `record` command with the step's `map_id` and `capability`. A capability
+reads earlier outputs only from the returned `recorded_outputs`, which hold what
+this step may use (its `reads`, its own earlier outputs and, within a map, the
+outputs no producer restricts). `<state_dir>/map.md` is the progress record, not
+an input. The body must state that the host does not edit `<state_dir>/map.md` or
 `<state_dir>/state.json`: the coordinator is their only writer. Never hardcode
 `.muro/` for a package slug or instruct a capability to write outputs into the map itself.
 
@@ -369,3 +392,7 @@ and the skill-to-intent mapping in `## Sources`.
 
 The output is AI-authored catalog data for the Harmonizer. Python will validate
 its shape and references, not invent, correct or infer its semantic classifications.
+
+When the source distinguishes evidence intended only for specific consumers,
+consider `restricted_handoff: true` on the producer. Name the allowed output
+keys in each consumer's `reads` and preserve restrictions on derived results.
