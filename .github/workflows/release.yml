@@ -7,7 +7,7 @@ on:
 permissions: { contents: write }
 jobs:
   store:
-    uses: acaprino/muro/.github/workflows/project-store.yml@626b6b1e8d251cdb6613c05dcc481c376360c65a
+    uses: acaprino/mukade/.github/workflows/project-store.yml@8d41a818f6b45d9e32c258c28573ea10d44c0b27
     with:
       packaged_inputs: true
-      muro_ref: 626b6b1e8d251cdb6613c05dcc481c376360c65a
+      muro_ref: 8d41a818f6b45d9e32c258c28573ea10d44c0b27

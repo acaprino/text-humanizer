@@ -142,7 +142,7 @@ class MuroProjectStoreTests(unittest.TestCase):
         self.assertIn("upstream-license.txt", notice)
 
         workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
-        self.assertIn("acaprino/muro/.github/workflows/project-store.yml@", workflow)
+        self.assertIn("acaprino/mukade/.github/workflows/project-store.yml@", workflow)
 
     def test_unpacked_muro_project_gate(self):
         project_env = os.environ.get("MURO_PROJECT")
