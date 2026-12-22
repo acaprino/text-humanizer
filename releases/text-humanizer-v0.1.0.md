@@ -12,4 +12,4 @@ The humanizer has a new method, written from scratch. It fits on one page and an
 - Removes the instructions file reader-editing.md.
 - The catalog is 1 capability from 1 input.
 
-Released from `text-humanizer.mp` (SHA-256 `d107ee0c58bfdce6c9def4419ab0bebb84cde0c6ad5e4d86dc7ca9053da9fedd`) as pushed to acaprino/text-humanizer at commit `2228506af045d421db033760a5c840699bc8db3c`; the store was written by Mukade at commit `da9a3364ee2f5169f04e7e2c20011b1fa0adb786`.
+Released from `text-humanizer.mp` (SHA-256 `d107ee0c58bfdce6c9def4419ab0bebb84cde0c6ad5e4d86dc7ca9053da9fedd`) of acaprino/text-humanizer; the store was written by Mukade at commit `481eeb78d171169900eb5e0c57627f24d156d606`.
