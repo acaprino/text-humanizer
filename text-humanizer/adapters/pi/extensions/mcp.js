@@ -4,10 +4,10 @@ const serverRoot = fileURLToPath(new URL("../skills/text-humanizer", import.meta
 const place = (value) => value.replaceAll("<package_root>", () => serverRoot);
 const servers = [
   {
-    "name": "text-humanizer-coordinator",
+    "name": "text-humanizer",
     "command": "python",
     "args": [
-      "<package_root>/muro.py",
+      "<package_root>/mukade.py",
       "coordinator-server"
     ],
     "env": {}

@@ -45,7 +45,7 @@ function activeAnchor(slug, name) {
     const windows = process.platform === "win32";
     const checkout = checkoutState(project, windows);
     const key = hash((windows ? project.toLowerCase() : project) + "\0" + checkout.identity);
-    const override = process.env.MURO_STATE_HOME;
+    const override = process.env.MUKADE_STATE_HOME || process.env.MURO_STATE_HOME;
     const metadata = (name) => statSync(path.join(checkout.gitDir, name), {throwIfNoEntry: false});
     const gitDir = checkout.gitDir && metadata("HEAD")?.isFile()
       && (metadata("objects")?.isDirectory() || metadata("commondir")?.isFile()) ? checkout.gitDir : undefined;
@@ -82,13 +82,13 @@ function activeAnchor(slug, name) {
 
 export default function packagePolicy(pi) {
   pi.on("before_agent_start", (event) => {
-    event.systemPromptOptions.sections["muro_policy_text-humanizer"] = policy;
-    event.systemPromptOptions.sections["muro_reminder_text-humanizer"] = reminder;
+    event.systemPromptOptions.sections["mukade_policy_text-humanizer"] = policy;
+    event.systemPromptOptions.sections["mukade_reminder_text-humanizer"] = reminder;
     const anchor = activeAnchor("text-humanizer", "Text Humanizer");
     if (anchor) {
-      event.systemPromptOptions.sections["muro_anchor_text-humanizer"] = anchor;
+      event.systemPromptOptions.sections["mukade_anchor_text-humanizer"] = anchor;
     } else {
-      delete event.systemPromptOptions.sections["muro_anchor_text-humanizer"];
+      delete event.systemPromptOptions.sections["mukade_anchor_text-humanizer"];
     }
   });
 }

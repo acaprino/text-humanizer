@@ -12,21 +12,21 @@ export async function apply(ctx) {
     const folder = join(root, 'skills', dir);
     const path = join(folder, 'SKILL.md');
     if (!existsSync(path)) continue;
-    const raw = read(path).replaceAll('\r\n', '\n');
-    const end = raw.indexOf('\n---\n', 4);
-    const field = /^description: (.+)$/m.exec(raw.slice(0, end))[1];
-    const description = field.startsWith('"') ? JSON.parse(field) : field;
+    const raw = read(path).replace(/^\uFEFF/, '');
+    const front = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(raw);
+    const field = /^description: (.+)$/m.exec(front?.[1] ?? '')?.[1] ?? dir;
+    const description = manifest.mukade.descriptions?.[dir] ?? (field.startsWith('"') ? JSON.parse(field) : field);
     ctx.skills.register({ name: dir, description, path, source: 'bundled',
-      invocation: { userInvocable: true, modelInvocable: !manifest.muro.commands.includes(dir) },
-      resourceBase: { kind: 'directory', path: folder }, content: raw.slice(end + 5) });
+      invocation: { userInvocable: true, modelInvocable: !manifest.mukade.commands.includes(dir) },
+      resourceBase: { kind: 'directory', path: folder }, content: raw.slice(front?.[0].length ?? 0) });
   }
   const policy = join(root, 'policy.md');
   if (existsSync(policy)) {
     ctx.systemPrompt.section({ name: name + ':policy', order: 400, text: () => read(policy) });
   }
-  const resources = join(root, 'skills', manifest.muro.command);
+  const resources = join(root, 'skills', manifest.mukade.command);
   const place = value => value.replaceAll('<package_root>', resources);
-  for (const server of manifest.muro.servers) {
+  for (const server of manifest.mukade.servers) {
     const client = await import('@deepseek-ai/dsh-mcp-client');
     await ctx.plugin(client, { serverName: server.name, transport: 'stdio',
       command: place(server.command), args: server.args.map(place),

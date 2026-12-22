@@ -1,37 +1,37 @@
 {
   "examples": [
     {
-      "title": "Umanizzare un'email al cliente in italiano",
-      "task": "Rendi naturale questa email al cliente in registro business senza aggiungere promesse o dettagli non presenti:\n\nBuongiorno, in riferimento alla Sua segnalazione delle 11:40, desideriamo informarLa che abbiamo provveduto a riavviare il nodo; la propagazione può richiedere fino a 30 minuti. Cordiali saluti.",
+      "title": "Riscrivere un'email a un cliente",
+      "task": "Rendi naturale questa email al cliente senza aggiungere promesse o dettagli:\n\nBuongiorno, in riferimento alla Sua segnalazione delle 11:40, desideriamo informarLa che abbiamo provveduto a riavviare il nodo; la propagazione può richiedere fino a 30 minuti. Cordiali saluti.",
       "stack_tokens": [],
       "status": "selected",
       "selections": [
         {
           "capability": "text-humanize",
           "intent": "writing.humanize-prose",
-          "reason": "The user supplies an Italian client email and asks for natural prose in the business register while preserving timestamps and limits."
+          "reason": "Un'email già scritta deve suonare come la persona che la firma. L'ora e il limite dei 30 minuti restano."
         }
       ],
-      "reason": "Run text-humanize at full level in the business register with italiano.md and return the localized report.",
+      "reason": "Riscrittura completa: prima l'elenco di ciò che deve restare, poi il testo raccontato da capo e confrontato con l'originale.",
       "questions": []
     },
     {
-      "title": "Ritocco leggero di un runbook con blocchi protetti e voto",
-      "task": "Make docs/restore-runbook.md flow better without changing its commands, tables or YAML front matter, and include the quality score.",
+      "title": "Rendere più chiaro un file di documentazione",
+      "task": "Make docs/restore-runbook.md easier to read without touching its commands, tables or front matter.",
       "stack_tokens": [],
       "status": "selected",
       "selections": [
         {
           "capability": "text-humanize",
           "intent": "writing.humanize-prose",
-          "reason": "The user wants sentence-level prose cleanup (light level) on an existing Markdown documentation file, with a quality score and confirmation before writing back."
+          "reason": "The file exists and only its sentences need work. Order, commands and tables stay as they are."
         }
       ],
-      "reason": "Run text-humanize on docs/restore-runbook.md (docs register, light level, score yes), then offer the three write-back choices.",
+      "reason": "Repair the sentences that need it where they stand, show the result and ask whether to overwrite the file, save a copy or leave it.",
       "questions": []
     },
     {
-      "title": "Solo correzione errori (proofread)",
+      "title": "Correggere solo gli errori",
       "task": "Correggi solo refusi, accenti e punteggiatura sbagliata in questa nota interna senza riscrivere le frasi: E' necessario verificare perche il job notturno si sia fermato.",
       "stack_tokens": [],
       "status": "selected",
@@ -39,19 +39,19 @@
         {
           "capability": "text-humanize",
           "intent": "writing.humanize-prose",
-          "reason": "Correcting only spelling, accents and punctuation errors on existing prose maps to text-humanize at the proofread level."
+          "reason": "La richiesta limita l'intervento agli errori: ogni altra parola resta dell'autore."
         }
       ],
-      "reason": "Run text-humanize at proofread level (skipping pattern rewrites and the connector-dash pass).",
+      "reason": "Si correggono ortografia, grammatica e punteggiatura e nient'altro.",
       "questions": []
     },
     {
-      "title": "Richiesta fuori perimetro (refactoring codice)",
+      "title": "Richiesta fuori perimetro: codice",
       "task": "Rifattorizza src/parser.py per eliminare le variabili globali e aggiungere i type hint.",
       "stack_tokens": [],
       "status": "no_match",
       "selections": [],
-      "reason": "Refactoring Python source code is excluded; Text Humanizer edits natural-language prose only.",
+      "reason": "Il codice sorgente è escluso: Text Humanizer lavora sui testi.",
       "questions": []
     }
   ]

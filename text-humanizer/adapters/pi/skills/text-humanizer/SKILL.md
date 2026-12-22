@@ -1,12 +1,34 @@
 ---
 name: text-humanizer
-description: Use when work spans multiple Text Humanizer areas (asked to humanize, de-AI, make natural or polish the prose of an existing text or file in any language (an article, post, email, reply or documentation), to make it clearer or flow better, or to correct only its errors, without inventing facts; returns the complete final text with changes and open points and writes a file only on confirmation) or fits no single text-humanizer-* skill. Text Humanizer multi-area coordinator; for one area invoke that text-humanizer-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: "Use when an existing text sounds machine-written or stiff and should read as written by a person, when it should be clearer or flow better, or when only its errors should be corrected. Any language, pasted text or file (email, post, article, newsletter, customer reply, README, documentation). Not for translating, refactoring source code or writing a new document from scratch. Use Text Humanizer also when this work comes up inside a larger task. Never invoke a skill it absorbs: humanize."
 ---
 
 # Text Humanizer
 
 Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. For that request, reuse the worktree already assigned to this task. If a new worktree is needed, use the host's native Git worktree tool when available, or run `git worktree add` if the host has no such tool. Use one directory in system temp only when a tool needs scratch files. When the task ends or fails, remove only the scratch files you created in that directory. The coordinator's state directory is reserved for its own metadata.
 
+For one authorized, independent operation, choose the matching procedure.
+If the whole result needs more than one procedure, use Coordinated work before starting any part.
+Use it also for a proposal, a continuation of mapped work or a request to resume later.
+
+- [Humanize, clarify or correct a text](capabilities/text-humanize.md)
+
+1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
+   call `coordinate` on `text-humanizer` with action `inputs`, absolute project and
+   capability ID (the filename without .md) before opening it.
+   CLI: `python "<skill-directory>/mukade.py" inputs --project "<project>" --capability <id>`. Also use this check before
+   changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
+   continue under Coordinated work.
+2. Open the linked file relative to this skill. Match the intent and exclusions, follow its packaged originals,
+   verify tools and hook permissions, and run the applicable intent checks. Use the launcher's folder as
+   `<package_root>`. Announce a missing dependency's source and destination, install it as directed and verify it. A declined or failed installation blocks only the work that needs it.
+   Keep the procedure's chosen engine.
+3. Before answering, deliver the declared outputs. If the file prescribes a record, the link says to save
+   outputs, or the user asked to save them, submit every output using `coordinate` (action `record`,
+   `direct=true`, project, capability, outputs as payload). Each output value is a nonempty string:
+   serialize a structured value to a JSON string. CLI: use one line,
+   `python "<skill-directory>/mukade.py" record --project "<project>" --direct --capability <id> --outputs-json '<json>'`.
+   A check you could not run belongs in the evidence. Report a failed handoff.
 
 ## Coordinated work
 
@@ -17,16 +39,16 @@ This skill holds for the rest of the conversation. For a later request or a part
 invoke this skill again before using it. The invocation is what lets the host run its launcher calls.
 Speak to the user about the work. Run routing and record calls without announcing or recapping them.
 
-This file holds no method. What Text Humanizer knows about coordinated work (the procedure, the criteria and the checks of what it
+Beyond the procedures linked above, this file holds no method. What Text Humanizer knows about coordinated work (the procedure, the criteria and the checks of what it
 absorbs) comes back from the coordinator, with the step. Until you have a step's instructions the work is done
 by hand, however small the task and however short the file: size is no reason to skip the calls. A task for one
 capability takes two calls to reach its instructions (the catalog, then your decision), with no map and no
 approval, and one to hand its result over.
 
-Use the `coordinate` tool of the `text-humanizer-coordinator` server for the actions below. Its
+Use the `coordinate` tool of the `text-humanizer` server for the actions below. Its
 arguments, with `project` the absolute project directory in every call:
 
-- read the catalog: `{"action": "plan", "project": "<project>", "task": "<user task>", "focus": ["<text-humanizer- skill>", "<another text-humanizer- skill>"]}`
+- read the catalog: `{"action": "plan", "project": "<project>", "task": "<user task>"}`, with `"focus": ["<capability id>"]` to read capabilities in full
 - decide: `{"action": "plan", "project": "<project>", "task": "<same task>", "payload": {<decision>}}`,
   with `"confirm": true` when the user asked for the work to be done
 - hand a step over: `{"action": "step", "project": "<project>", "map_id": "<map_id>", "capability": "<step_id>",
@@ -43,12 +65,8 @@ carries the arguments of the call that follows it (`submit_arguments`, and at th
 marks. If the server is unavailable, use the Python commands below. Pass JSON inline or via stdin. When a
 file is needed for shell escaping, use a unique temporary file outside the project and remove it even on failure.
 
-1. Read the user's task and relevant project context. Decide which areas of Text Humanizer the
-   result needs: the skills named `text-humanizer-…` in your skill list (without a plugin prefix the
-   host adds). Name every one of them in `--focus`, where a
-   skill's name stands for all its capabilities, and run:
-   `python <skill-directory>/muro.py plan --compact --focus <text-humanizer- skill>[,<another text-humanizer- skill>…] --task "<user task>" --project "<current project>"`.
-   When none of them fits, run it with `--brief` in place of `--focus …`.
+1. Read the user's task and relevant project context. Run:
+   `python <skill-directory>/mukade.py plan --compact --brief --task "<user task>" --project "<current project>"`.
 2. For `classification-required`, open the returned absolute `classification_rules` path
    (older runtimes use `prompts/classify.md` beside the launcher). Reuse
    those rules when already in context. Entries marked `brief` are part of the same catalog.
@@ -60,7 +78,7 @@ file is needed for shell escaping, use a unique temporary file outside the proje
    The plan covers the whole request. Interpret it by meaning. Check tools, hook permissions and prerequisites.
    Submit the decision as the plan payload, with the returned task, stack_tokens and catalog_digest.
    Reuse applicable stack options such as `--stack stack:css-only`.
-   `python <skill-directory>/muro.py plan --task "<same task>" --project "<current project>" --classification-json <decision-json>`.
+   `python <skill-directory>/mukade.py plan --task "<same task>" --project "<current project>" --classification-json <decision-json>`.
    For a `selected` decision with the work authorized, add `--confirm` to that same call.
    For `no_match` or `needs_clarification`, stop and explain the result or ask its questions.
 3. Follow the active capability and run its applicable checks. Use the returned `package_root`,

@@ -15,6 +15,15 @@ in the existing intake record. Include the observable result and what would
 disprove it. Report missing evidence instead of treating a tool's success
 message as proof. Keep the detailed procedure in its packaged source.
 
+## License declarations
+
+Accept a source that declares no license. Check the pinned license files, source
+headers, skill and package metadata and terms in the documentation. When no
+terms apply, omit `--license` and record `"license": "NOASSERTION"` in
+`sources.json`. Preserve notices and report the absence. It grants no rights
+to redistribute. When terms are present, verify them through the existing MIT
+or Apache-2.0 checks. Never omit a declaration to get past a failed check.
+
 ## Scope comes from the sources
 
 Owner Markdown under the package's `custom-instructions/` is additional intake
@@ -347,7 +356,7 @@ this step may use (its `reads`, its own earlier outputs and, within a map, the
 outputs no producer restricts). `<state_dir>/map.md` is the progress record, not
 an input. The body must state that the host does not edit `<state_dir>/map.md` or
 `<state_dir>/state.json`: the coordinator is their only writer. Never hardcode
-`.muro/` for a package slug or instruct a capability to write outputs into the map itself.
+`.mukade/` or the legacy `.muro/` for a package slug or instruct a capability to write outputs into the map itself.
 
 Reference an approved helper as `<package_root>/scripts/<source-id>/<path>`,
 where `<path>` is its selected path without the leading `skills/<source-id>/` or

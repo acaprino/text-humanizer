@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "text-humanizer-coordinator": {
+    "text-humanizer": {
       "command": "python",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/skills/text-humanizer/muro.py",
+        "${CLAUDE_PLUGIN_ROOT}/skills/text-humanizer/mukade.py",
         "coordinator-server"
       ],
       "env": {}
