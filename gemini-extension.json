@@ -1,5 +1,5 @@
 {
   "name": "text-humanizer",
-  "version": "0.0.1",
-  "description": "Makes prose in any language read as written by a person, without inventing content: 25 local writing patterns, docs/business/personal registers, proofread/light/full levels, native Italian profile, and write-back only on confirmation."
+  "version": "0.1.0",
+  "description": "Rewrites an existing text the way the person who signs it would, in any language, keeping its facts and adding none. It can also just make a text clearer or correct its errors."
 }
