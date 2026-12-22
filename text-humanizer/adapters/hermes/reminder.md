@@ -1,1 +1,1 @@
-Muro reminder (Text Humanizer): invoke matching skill(s) before covered work (text-humanizer-humanize; multi-area: text-humanizer); skip only for trivial user-specified edits.
+Mukade reminder (Text Humanizer): invoke `text-humanizer` before covered work; skip only for trivial user-specified edits.

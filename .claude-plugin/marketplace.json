@@ -1,7 +1,7 @@
 {
   "name": "text-humanizer",
   "owner": {
-    "name": "Muro contributors"
+    "name": "Mukade contributors"
   },
   "metadata": {
     "description": "Text Humanizer, installed from this folder"
@@ -10,8 +10,8 @@
     {
       "name": "text-humanizer",
       "source": "./text-humanizer/adapters/claude-code",
-      "description": "Text Humanizer \u2014 unified multi-host coordinator plugin",
-      "version": "0.0.5"
+      "description": "Use when an existing text sounds machine-written or stiff and should read as written by a person, when it should be clearer or flow better, or when only its errors should be corrected. Any language, pasted text or file (email, post, article, newsletter, customer reply, README, documentation). Not for translating, refactoring source code or writing a new document from scratch",
+      "version": "0.1.0"
     }
   ]
 }

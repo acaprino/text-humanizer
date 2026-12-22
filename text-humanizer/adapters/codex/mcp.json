@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "text-humanizer-coordinator": {
+    "text-humanizer": {
       "type": "stdio",
       "command": "python",
       "args": [
-        "${PLUGIN_ROOT}/skills/text-humanizer/muro.py",
+        "${PLUGIN_ROOT}/skills/text-humanizer/mukade.py",
         "coordinator-server"
       ],
       "env": {}

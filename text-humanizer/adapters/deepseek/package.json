@@ -1,6 +1,6 @@
 {
   "name": "text-humanizer",
-  "version": "0.0.5",
+  "version": "0.1.0",
   "type": "module",
   "main": "./deepseek.mjs",
   "dsh": {
@@ -8,14 +8,14 @@
       "patch": "./cordis.patch.yml"
     }
   },
-  "muro": {
+  "mukade": {
     "command": "text-humanizer",
     "servers": [
       {
-        "name": "text-humanizer-coordinator",
+        "name": "text-humanizer",
         "command": "python",
         "args": [
-          "<package_root>/muro.py",
+          "<package_root>/mukade.py",
           "coordinator-server"
         ],
         "env": {}

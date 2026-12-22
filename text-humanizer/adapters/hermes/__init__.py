@@ -58,11 +58,11 @@ def register(ctx):
         import re as _re
         try:
             skill = root / "skills" / 'text-humanizer'
-            bundle = skill / 'muro-runtime.zip'
+            bundle = skill / 'mukade-runtime.zip'
             if bundle.is_file():
                 from importlib.util import module_from_spec
                 from zipimport import zipimporter
-                loader = zipimporter(str(bundle / "muro"))
+                loader = zipimporter(str(bundle / "mukade"))
                 # Hermes may still be running when Sync replaces the archive at this path.
                 loader.invalidate_caches()
                 spec = loader.find_spec("state_location")
@@ -73,7 +73,8 @@ def register(ctx):
                 state_directory = location.state_directory
             else:
                 import runpy
-                location = runpy.run_path(str(skill / "muro" / "state_location.py"))
+                runtime_dir = "mukade" if (skill / "mukade").is_dir() else "muro"
+                location = runpy.run_path(str(skill / runtime_dir / "state_location.py"))
                 state_directory = location["state_directory"]
             state_dir = state_directory(Path.cwd(), _slug)
             state = _json.loads((state_dir / "state.json").read_text(encoding="utf-8"))
